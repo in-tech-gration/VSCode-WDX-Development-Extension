@@ -55,6 +55,7 @@ function enableStatusBarItem(context: vscode.ExtensionContext) {
 
 // TODO: https://github.com/microsoft/vscode-extension-samples/tree/main/custom-editor-sample 
 
+// For Development purposes only:
 function boilerplate(context: vscode.ExtensionContext) {
 
   const encode = vscode.commands.registerCommand('atlas-debug', async () => {
@@ -106,7 +107,7 @@ export function activate(context: vscode.ExtensionContext) {
   // activateHighlightExtension(context);
 
   // MARKDOWN-to-HTML (Work in progress...)
-
+  
   // HTML-to-MARKDOWN
   activateHTML2MarkdownExtension(context);
 
@@ -120,7 +121,7 @@ export function activate(context: vscode.ExtensionContext) {
   activateLLMExtension(context);
 
   // BOILERPLATE:
-  boilerplate(context);
+  // boilerplate(context);
 
 }
 
