@@ -55,6 +55,41 @@ function enableStatusBarItem(context: vscode.ExtensionContext) {
 
 // TODO: https://github.com/microsoft/vscode-extension-samples/tree/main/custom-editor-sample 
 
+function boilerplate(context: vscode.ExtensionContext) {
+
+  const encode = vscode.commands.registerCommand('atlas-debug', async () => {
+
+    vscode.window.showInformationMessage(`Transformation in process...`);
+
+    const editor = vscode.window.activeTextEditor;
+
+    if (!editor) {
+      return;
+    };
+
+    const selections = editor.selections;
+
+    const results = await Promise.all(
+      selections.map(async sel => {
+        const text = editor.document.getText(sel);
+        const result = text.toUpperCase(); // Replace text with something...
+        return { sel, processed: result };
+      })
+    );
+
+    editor.edit(editBuilder => {
+      for (const r of results) {
+        editBuilder.replace(r.sel, r.processed);
+      }
+    });
+
+
+  });
+
+  context.subscriptions.push(encode);
+
+}
+
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
@@ -71,7 +106,7 @@ export function activate(context: vscode.ExtensionContext) {
   // activateHighlightExtension(context);
 
   // MARKDOWN-to-HTML (Work in progress...)
-  
+
   // HTML-to-MARKDOWN
   activateHTML2MarkdownExtension(context);
 
@@ -83,6 +118,9 @@ export function activate(context: vscode.ExtensionContext) {
 
   // LLM:
   activateLLMExtension(context);
+
+  // BOILERPLATE:
+  boilerplate(context);
 
 }
 
