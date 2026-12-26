@@ -66,6 +66,18 @@ function enableStatusBarItem(context: vscode.ExtensionContext) {
 */
 function boilerplate(context: vscode.ExtensionContext) {
 
+  // AVAILABLE FEATURES:
+  const { globalState } = context;
+  // A memento object that stores state independent of the current opened workspace.
+  const globalStateKeys = globalState.keys(); // Returns the stored keys.
+  // globalState.get("key");
+  // globalState.update("key","JSON-stringifiable-value");
+  // globalState.setKeysForSync();
+
+  vscode.window.showInformationMessage("INFORMATIONAL MESSAGE");
+  vscode.window.showWarningMessage("WARNING MESSAGE");
+  vscode.window.showErrorMessage("ERROR MESSAGE");
+
   const debug = vscode.commands.registerCommand('atlas-debug', async () => {
 
     vscode.window.showInformationMessage(`Transformation in process...`);
@@ -109,7 +121,7 @@ export function activate(context: vscode.ExtensionContext) {
   registerDeepLCommand(context);
 
   // YouTube: Get Video Info + Transcript
-  // registerYouTubeCommand(context);
+  registerYouTubeCommand(context);
 
   // VSCode Highlight Extension: https://github.com/fabiospampinato/vscode-highlight
   // activateHighlightExtension(context);
