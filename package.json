@@ -6,7 +6,7 @@
   "repository": {
     "url": "https://github.com/in-tech-gration/VSCode-WDX-Development-Extension"
   },
-  "version": "0.1.73",
+  "version": "0.1.74",
   "engines": {
     "vscode": "^1.81.0"
   },
@@ -19,6 +19,10 @@
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
+      {
+        "command": "atlas-youtube-transcript",
+        "title": "WDX:Download YouTube Transcript from URL or ID"
+      },
       {
         "command": "llm-md.summarize",
         "title": "LLM:Summarize"
@@ -87,6 +91,7 @@
   "dependencies": {
     "deepl-node": "^1.22.0",
     "ollama": "^0.6.3",
-    "turndown": "^7.1.1"
+    "turndown": "^7.1.1",
+    "xml2js": "^0.6.2"
   }
 }

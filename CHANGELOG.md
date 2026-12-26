@@ -2,6 +2,8 @@
 
 ## [0.1.74]
 
+- Add YouTube Transcript extraction from selected YouTube Video ID or URL
+
 ## [0.1.73]
 
 - Fix: Deprecated `new Buffer` syntax for Base64 Encoding/Decoding
