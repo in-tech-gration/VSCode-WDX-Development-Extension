@@ -55,10 +55,18 @@ function enableStatusBarItem(context: vscode.ExtensionContext) {
 
 // TODO: https://github.com/microsoft/vscode-extension-samples/tree/main/custom-editor-sample 
 
-// For Development purposes only:
+/**
+ * For Development purposes only. Update package.json:
+ * "contributes": {
+    "commands": [
+      {
+        "command": "atlas-debug",
+        "title": "Development Test Command"
+      },
+*/
 function boilerplate(context: vscode.ExtensionContext) {
 
-  const encode = vscode.commands.registerCommand('atlas-debug', async () => {
+  const debug = vscode.commands.registerCommand('atlas-debug', async () => {
 
     vscode.window.showInformationMessage(`Transformation in process...`);
 
@@ -87,7 +95,7 @@ function boilerplate(context: vscode.ExtensionContext) {
 
   });
 
-  context.subscriptions.push(encode);
+  context.subscriptions.push(debug);
 
 }
 
@@ -100,8 +108,8 @@ export function activate(context: vscode.ExtensionContext) {
   // DeepL
   registerDeepLCommand(context);
 
-  // YouTube
-  registerYouTubeCommand(context);
+  // YouTube: Get Video Info + Transcript
+  // registerYouTubeCommand(context);
 
   // VSCode Highlight Extension: https://github.com/fabiospampinato/vscode-highlight
   // activateHighlightExtension(context);
